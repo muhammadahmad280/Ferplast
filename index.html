@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ferplast – Pet Supplies & Accessories Online | Since 1966</title>
+<meta name="description" content="Ferplast: products and accessories for pets online. Dogs, cats, fish, birds, small pets. Italian company founded in 1966."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;500;600;700;800&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        clay:    '#e8501a',
+        'clay-dk':'#c93f0f',
+        'clay-lt':'#f07050',
+        sage:    '#4a7c59',
+        'sage-lt':'#6a9e78',
+        cream:   '#faf7f2',
+        warm:    '#f5ede0',
+        'warm-dk':'#ecddd0',
+        sand:    '#e8d9c8',
+        bark:    '#3d2e1e',
+        'bark-lt':'#6b4f35',
+        sky2:    '#d0e8f0',
+        mist:    '#e8f0e8',
+      },
+      fontFamily: {
+        frau:  ['Fraunces','serif'],
+        sans:  ['Nunito','sans-serif'],
+        body:  ['Nunito Sans','sans-serif'],
+      },
+    }
+  }
+}
+</script>
+<style>
+  body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  .rv.on{opacity:1;transform:translateY(0);}
+  .rvl{opacity:0;transform:translateX(-28px);transition:opacity .75s ease,transform .75s ease;}
+  .rvl.on{opacity:1;transform:translateX(0);}
+  .rvr{opacity:0;transform:translateX(28px);transition:opacity .75s ease,transform .75s ease;}
+  .rvr.on{opacity:1;transform:translateX(0);}
+
+  .mq{overflow:hidden;white-space:nowrap;}
+  .mqi{display:inline-block;animation:mq 30s linear infinite;}
+  @keyframes mq{to{transform:translateX(-50%);}}
+
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;}
+  .slide.active{opacity:1;}
+
+  #nav{transition:background .4s,box-shadow .4s;}
+
+  .cat-card{transition:transform .35s cubic-bezier(.25,.46,.45,.94),box-shadow .35s;}
+  .cat-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(61,46,30,.12);}
+  .cat-card .cat-icon{transition:transform .35s;}
+  .cat-card:hover .cat-icon{transform:scale(1.12);}
+
+  .pc{transition:transform .35s,box-shadow .35s;}
+  .pc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(61,46,30,.1);}
+
+  .nav-item .dropdown{display:none;position:absolute;top:100%;left:0;z-index:100;min-width:220px;}
+  .nav-item:hover .dropdown{display:block;}
+
+  #mob{transform:translateX(-100%);transition:transform .42s cubic-bezier(.77,0,.175,1);}
+  #mob.open{transform:translateX(0);}
+
+  .btn-clay{display:inline-flex;align-items:center;gap:.4rem;background:#e8501a;color:#fff;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.72rem 1.8rem;border:none;cursor:pointer;border-radius:2px;transition:background .3s,transform .2s;}
+  .btn-clay:hover{background:#c93f0f;transform:translateY(-1px);}
+  .btn-out{display:inline-flex;align-items:center;gap:.4rem;background:transparent;border:2px solid #e8501a;color:#e8501a;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.68rem 1.6rem;cursor:pointer;border-radius:2px;transition:all .3s;}
+  .btn-out:hover{background:#e8501a;color:#fff;}
+  .btn-dark{display:inline-flex;align-items:center;gap:.4rem;background:#3d2e1e;color:#fff;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.72rem 1.8rem;cursor:pointer;border-radius:2px;transition:background .3s;}
+  .btn-dark:hover{background:#6b4f35;}
+
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:#faf7f2;}
+  ::-webkit-scrollbar-thumb{background:#e8501a;border-radius:3px;}
+
+  .hl{position:relative;}
+  .hl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#e8501a;transition:width .3s;}
+  .hl:hover::after{width:100%;}
+
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .float{animation:float 3.5s ease-in-out infinite;}
+
+  .nl-input:focus{outline:none;border-color:#e8501a;}
+
+  /* ── SEARCH OVERLAY STYLES ── */
+  #search-overlay{
+    position:fixed;inset:0;z-index:9000;pointer-events:none;
+  }
+  #search-backdrop{
+    position:absolute;inset:0;background:rgba(61,46,30,.5);
+    opacity:0;transition:opacity .35s ease;backdrop-filter:blur(4px);
+  }
+  #search-panel{
+    position:absolute;top:0;left:0;right:0;
+    background:#faf7f2;border-bottom:2px solid #e8501a;
+    box-shadow:0 20px 60px rgba(61,46,30,.18);
+    transform:translateY(-100%);
+    transition:transform .45s cubic-bezier(.77,0,.175,1);
+    padding:28px 24px 24px;
+  }
+  #search-overlay.open{pointer-events:all;}
+  #search-overlay.open #search-backdrop{opacity:1;}
+  #search-overlay.open #search-panel{transform:translateY(0);}
+
+  #search-input{
+    flex:1;background:transparent;
+    font-family:'Fraunces',serif;font-size:clamp(1.4rem,3vw,2.2rem);
+    color:#3d2e1e;border:none;outline:none;
+  }
+  #search-input::placeholder{color:rgba(61,46,30,.22);}
+
+  .search-underline{
+    display:flex;align-items:center;gap:12px;
+    border-bottom:2px solid #e8d9c8;padding-bottom:10px;
+    transition:border-color .3s;
+  }
+  .search-underline:focus-within{border-color:#e8501a;}
+
+  .search-tag{
+    display:inline-flex;font-family:'Nunito',sans-serif;font-size:11px;
+    font-weight:700;letter-spacing:.06em;
+    background:#f5ede0;border:1px solid #e8d9c8;
+    color:#3d2e1e;padding:6px 14px;border-radius:2px;
+    cursor:pointer;transition:all .25s;text-decoration:none;
+  }
+  .search-tag:hover{background:#e8501a;color:#fff;border-color:#e8501a;}
+
+  .search-result-item{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:4px;
+    font-family:'Nunito Sans',sans-serif;font-size:13px;color:#3d2e1e;
+    cursor:pointer;transition:background .2s;text-decoration:none;
+  }
+  .search-result-item:hover{background:#f5ede0;}
+  .search-result-item svg{color:#e8501a;flex-shrink:0;}
+</style>
+</head>
+<body class="bg-cream font-sans text-bark overflow-x-hidden">
+
+<!-- TOP BAR -->
+<div class="bg-bark text-cream text-center py-2 text-xs font-sans tracking-wide">
+  <span class="font-semibold text-clay-lt">🇮🇹 Italian Company</span>
+  &nbsp;·&nbsp; Founded in 1966
+  &nbsp;·&nbsp; <span class="text-warm">🚚 Free shipping on orders over €49</span>
+  &nbsp;·&nbsp; <span class="text-warm">⭐ Over 136,000 five-star reviews</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav" class="sticky top-0 z-50 bg-cream border-b border-sand">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-16 md:h-18">
+
+    <!-- Logo -->
+    <a href="https://www.ferplast.com/" class="flex-shrink-0">
+      <img src="https://www.ferplast.com/cdn/shop/files/logo_ferplast_2021_black_300x.png?v=1614308108"
+           alt="Ferplast" class="h-9 w-auto"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div style="display:none;" class="items-center gap-1">
+        <span class="font-frau text-2xl font-semibold text-bark">ferplast</span>
+        <span class="w-2 h-2 bg-clay rounded-full"></span>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden lg:flex items-center gap-0 list-none h-full">
+      <li class="nav-item relative h-full flex items-center px-3">
+        <a href="https://www.ferplast.com/collections/dogs" class="font-sans text-xs font-700 tracking-wide text-bark hover:text-clay transition-colors uppercase flex items-center gap-1.5">
+          <img src="https://www.ferplast.com/cdn/shop/files/cane.png?v=16957245635336087199" class="w-4 h-4 object-contain" onerror="this.style.display='none'"/>
+          Dogs
+        </a>
+        <div class="dropdown bg-cream border border-sand shadow-lg pt-2 pb-3">
+          <a href="https://www.ferplast.com/collections/dog-kennels-and-beds" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Dog Kennels and Beds</a>
+          <a href="https://www.ferplast.com/collections/dog-leads-and-collars" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Dog Leads and Collars</a>
+          <a href="https://www.ferplast.com/collections/carriers-carrying-bags" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Carriers</a>
+          <a href="https://www.ferplast.com/collections/dog-pens-and-flap" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Dog Pens and Flaps</a>
+          <a href="https://www.ferplast.com/collections/dog-grooming-supplies" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Dog Grooming Supplies</a>
+          <a href="https://www.ferplast.com/collections/bowls-feeders-and-accessories-for-dogs" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Bowls, Feeders & Accessories</a>
+          <a href="https://www.ferplast.com/collections/toys-and-agility-dog" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Dog Toys and Agility</a>
+        </div>
+      </li>
+      <li class="nav-item relative h-full flex items-center px-3">
+        <a href="https://www.ferplast.com/collections/cats" class="font-sans text-xs font-700 tracking-wide text-bark hover:text-clay transition-colors uppercase flex items-center gap-1.5">
+          <img src="https://www.ferplast.com/cdn/shop/files/gatto.png?v=13931056500719581637" class="w-4 h-4 object-contain" onerror="this.style.display='none'"/>
+          Cats
+        </a>
+        <div class="dropdown bg-cream border border-sand shadow-lg pt-2 pb-3">
+          <a href="https://www.ferplast.com/collections/cat-litter-trays-and-toilette-homes" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Cat Litter Trays</a>
+          <a href="https://www.ferplast.com/collections/cat-kennels-and-beds" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Cat Kennels and Beds</a>
+          <a href="https://www.ferplast.com/collections/scratching-posts-and-cat-furniture" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Scratching Posts</a>
+          <a href="https://www.ferplast.com/collections/cat-toys" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Cat Toys</a>
+          <a href="https://www.ferplast.com/collections/cat-feeding-supplies" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Cat Feeding Supplies</a>
+          <a href="https://www.ferplast.com/collections/cat-travel-products" class="block px-5 py-2 text-xs text-bark/70 hover:text-clay hover:bg-warm transition-colors">Cat Travel Products</a>
+        </div>
+      </li>
+      <li class="h-full flex items-center px-3"><a href="https://www.ferplast.com/collections/small-pet-supplies" class="font-sans text-xs tracking-wide text-bark hover:text-clay transition-colors uppercase">Small Pets</a></li>
+      <li class="h-full flex items-center px-3"><a href="https://www.ferplast.com/collections/birds" class="font-sans text-xs tracking-wide text-bark hover:text-clay transition-colors uppercase">Birds</a></li>
+      <li class="h-full flex items-center px-3"><a href="https://www.ferplast.com/collections/fish" class="font-sans text-xs tracking-wide text-bark hover:text-clay transition-colors uppercase">Fish</a></li>
+      <li class="h-full flex items-center px-3"><a href="https://www.ferplast.com/collections/reptiles" class="font-sans text-xs tracking-wide text-bark hover:text-clay transition-colors uppercase">Reptiles</a></li>
+      <li class="h-full flex items-center px-3"><a href="https://www.ferplast.com/collections/new-products" class="font-sans text-xs tracking-wide text-clay font-bold transition-colors uppercase">New ✦</a></li>
+    </ul>
+
+    <!-- Right icons -->
+    <div class="flex items-center gap-2">
+
+      <!-- ✅ SEARCH BUTTON — properly working -->
+      <button onclick="openSearch()" class="hidden md:flex w-9 h-9 items-center justify-center text-bark/55 hover:text-clay transition-colors" aria-label="Open Search">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+
+      <!-- Account -->
+      <a href="https://www.ferplast.com/account" class="hidden md:flex w-9 h-9 items-center justify-center text-bark/55 hover:text-clay transition-colors">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <!-- Wishlist -->
+      <a href="https://www.ferplast.com/apps/iwish" class="hidden md:flex w-9 h-9 items-center justify-center text-bark/55 hover:text-clay transition-colors">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <!-- Cart -->
+      <a href="https://www.ferplast.com/cart" class="flex w-9 h-9 items-center justify-center text-bark/55 hover:text-clay transition-colors relative">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="absolute top-1 right-1 w-4 h-4 bg-clay text-white text-[8px] flex items-center justify-center font-bold rounded-full">0</span>
+      </a>
+      <!-- Burger -->
+      <button id="burger" class="lg:hidden p-2 flex flex-col gap-1.5 ml-1">
+        <span class="block w-5 h-0.5 bg-bark"></span>
+        <span class="block w-3.5 h-0.5 bg-bark"></span>
+        <span class="block w-5 h-0.5 bg-bark"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     ✅ SEARCH OVERLAY — Full Working
+══════════════════════════════ -->
+<div id="search-overlay">
+  <!-- Backdrop -->
+  <div id="search-backdrop" onclick="closeSearch()"></div>
+
+  <!-- Search Panel -->
+  <div id="search-panel">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Label -->
+      <p style="font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(232,80,26,.7);margin-bottom:14px;">
+        Search Products
+      </p>
+
+      <!-- Input Row -->
+      <div class="search-underline">
+        <!-- Search icon -->
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+
+        <!-- Text Input -->
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search for dogs, cats, fish products..."
+          autocomplete="off"
+          oninput="handleSearch(this.value)"
+          onkeydown="if(event.key==='Escape') closeSearch(); if(event.key==='Enter') doSearch();"
+        />
+
+        <!-- Clear button -->
+        <button id="search-clear"
+          style="display:none;background:none;border:none;cursor:pointer;color:rgba(61,46,30,.4);padding:4px;"
+          onclick="clearSearch()"
+          title="Clear">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Close button -->
+        <button onclick="closeSearch()"
+          style="background:none;border:none;cursor:pointer;color:rgba(61,46,30,.4);
+                 padding:6px 8px;border-radius:4px;transition:all .2s;margin-left:4px;"
+          onmouseover="this.style.background='#f5ede0';this.style.color='#e8501a';"
+          onmouseout="this.style.background='none';this.style.color='rgba(61,46,30,.4)';"
+          title="Close Search">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Popular Tags -->
+      <div id="search-quick" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span style="font-family:'Nunito',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(61,46,30,.38);margin-right:4px;">Popular:</span>
+        <a href="https://www.ferplast.com/collections/dog-kennels-and-beds" class="search-tag">Dog Beds</a>
+        <a href="https://www.ferplast.com/collections/cat-litter-trays-and-toilette-homes" class="search-tag">Cat Litter Trays</a>
+        <a href="https://www.ferplast.com/products/ares" class="search-tag">ARES Fountain</a>
+        <a href="https://www.ferplast.com/collections/new-products" class="search-tag">New Arrivals ✦</a>
+        <a href="https://www.ferplast.com/collections/dog-leads-and-collars" class="search-tag">Dog Leads</a>
+        <a href="https://www.ferplast.com/collections/small-pet-supplies" class="search-tag">Small Pets</a>
+      </div>
+
+      <!-- Search Results / Hint -->
+      <div id="search-results" style="margin-top:8px;"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Mobile menu -->
+<div id="mob" class="fixed inset-0 z-[200] bg-cream flex flex-col overflow-y-auto">
+  <div class="flex items-center justify-between px-6 py-4 border-b border-sand">
+    <span class="font-frau text-xl text-bark font-semibold">Menu</span>
+    <button id="mc" class="text-2xl text-bark/50 hover:text-clay">&times;</button>
+  </div>
+  <div class="flex-1 px-6 py-6 space-y-1">
+    <!-- Mobile search bar -->
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #e8d9c8;border-radius:4px;padding:10px 14px;background:#f5ede0;">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search products..."
+               style="flex:1;background:transparent;border:none;outline:none;font-family:'Nunito Sans',sans-serif;font-size:14px;color:#3d2e1e;"
+               onkeydown="if(event.key==='Enter'&&this.value.trim()){window.location.href='https://www.ferplast.com/search?q='+encodeURIComponent(this.value.trim());}"/>
+      </div>
+    </div>
+    <a href="https://www.ferplast.com/collections/dogs"               onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🐕 Dogs</a>
+    <a href="https://www.ferplast.com/collections/cats"               onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🐈 Cats</a>
+    <a href="https://www.ferplast.com/collections/small-pet-supplies" onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🐇 Small Pets</a>
+    <a href="https://www.ferplast.com/collections/birds"              onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🦜 Birds</a>
+    <a href="https://www.ferplast.com/collections/fish"               onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🐠 Fish</a>
+    <a href="https://www.ferplast.com/collections/reptiles"           onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">🦎 Reptiles</a>
+    <a href="https://www.ferplast.com/collections/new-products"       onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-bold text-sm text-clay">✦ New Products</a>
+    <a href="https://www.ferplast.com/pages/sustainability"           onclick="cm()" class="flex items-center gap-3 py-3 border-b border-sand/60 font-sans font-semibold text-sm text-sage hover:text-sage-lt transition-colors">🌿 Sustainability</a>
+    <a href="https://www.ferplast.com/pages/our-story"                onclick="cm()" class="flex items-center gap-3 py-3 font-sans font-semibold text-sm text-bark hover:text-clay transition-colors">📖 Our Story</a>
+  </div>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="relative h-[88vh] min-h-[520px] max-h-[820px] overflow-hidden bg-warm">
+  <div class="slide active" id="s0">
+    <div class="absolute inset-0 grid md:grid-cols-2">
+      <div class="relative z-10 flex flex-col justify-center px-8 md:px-16 lg:px-24 py-16">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay mb-4 block">New Collection</span>
+        <h1 class="font-frau text-5xl md:text-6xl lg:text-7xl text-bark font-light leading-tight mb-4">
+          Pamper<br/><em class="italic text-clay">Bouclé</em>
+        </h1>
+        <p class="font-body text-base text-bark/60 mb-8 max-w-xs leading-relaxed">Super soft and comfortable. The bed your pet deserves.</p>
+        <a href="https://www.ferplast.com/products/pamper-50-boucle" class="btn-clay w-fit">Discover →</a>
+      </div>
+      <div class="hidden md:block relative overflow-hidden">
+        <img src="https://www.ferplast.com/cdn/shop/files/3000x1500px_PAMPER-BOUCLE_1400x.jpg?v=1773320220" alt="Pamper Boucle" class="absolute inset-0 w-full h-full object-cover object-left"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-warm via-transparent to-transparent w-24"></div>
+      </div>
+    </div>
+    <div class="md:hidden absolute inset-0">
+      <img src="https://www.ferplast.com/cdn/shop/files/3000x1500px_PAMPER-BOUCLE_1400x.jpg?v=1773320220" alt="Pamper Boucle" class="w-full h-full object-cover opacity-20"/>
+    </div>
+  </div>
+
+  <div class="slide" id="s1">
+    <div class="absolute inset-0 grid md:grid-cols-2" style="background:#e8f0e8;">
+      <div class="relative z-10 flex flex-col justify-center px-8 md:px-16 lg:px-24 py-16">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-sage mb-4 block">Grooming</span>
+        <h2 class="font-frau text-5xl md:text-6xl lg:text-7xl text-bark font-light leading-tight mb-4">
+          Nature<span class="text-clay">'</span><br/><em class="italic text-sage text-4xl md:text-5xl">Collection</em>
+        </h2>
+        <p class="font-body text-base text-bark/60 mb-8 max-w-xs leading-relaxed">For coat hygiene and care. Natural materials, happy pets.</p>
+        <a href="https://www.ferplast.com/collections/dogs/nature" class="btn-dark w-fit">Discover →</a>
+      </div>
+      <div class="hidden md:block relative overflow-hidden">
+        <img src="https://www.ferplast.com/cdn/shop/files/3000x1500_Nature_1400x.jpg?v=1773320282" alt="Nature Collection" class="absolute inset-0 w-full h-full object-cover object-left"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#e8f0e8] via-transparent to-transparent w-24"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="s2">
+    <div class="absolute inset-0 grid md:grid-cols-2" style="background:#d0e8f0;">
+      <div class="relative z-10 flex flex-col justify-center px-8 md:px-16 lg:px-24 py-16">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-bark/50 mb-4 block">New Product</span>
+        <h2 class="font-frau text-5xl md:text-6xl lg:text-7xl text-bark font-light leading-tight mb-4">
+          ARES<br/><em class="italic text-clay text-3xl md:text-4xl">Drinking Fountain</em>
+        </h2>
+        <p class="font-body text-base text-bark/60 mb-8 max-w-xs leading-relaxed">New drinking fountain for cats and dogs. Fresh, filtered water always available.</p>
+        <a href="https://www.ferplast.com/products/ares" class="btn-clay w-fit">Discover →</a>
+      </div>
+      <div class="hidden md:block relative overflow-hidden">
+        <img src="https://www.ferplast.com/cdn/shop/files/3000x1500_ARES_1400x.jpg?v=1741348365" alt="Ares Drinking Fountain" class="absolute inset-0 w-full h-full object-cover object-left"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-sky2 via-transparent to-transparent w-24"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+    <button class="sdot w-2.5 h-2.5 rounded-full bg-bark transition-all" data-slide="0" onclick="goSlide(0)"></button>
+    <button class="sdot w-2.5 h-2.5 rounded-full bg-bark/30 transition-all" data-slide="1" onclick="goSlide(1)"></button>
+    <button class="sdot w-2.5 h-2.5 rounded-full bg-bark/30 transition-all" data-slide="2" onclick="goSlide(2)"></button>
+  </div>
+  <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/80 flex items-center justify-center shadow hover:bg-white transition-all text-bark">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/80 flex items-center justify-center shadow hover:bg-white transition-all text-bark">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</section>
+
+<!-- PET CATEGORIES GRID -->
+<section class="bg-cream py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="text-center mb-10 rv">
+      <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-2">Shop by Pet</span>
+      <h2 class="font-frau text-3xl md:text-4xl text-bark font-light">Find what <em class="italic text-clay">your pet</em> needs</h2>
+    </div>
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-3 md:gap-4">
+      <a href="https://www.ferplast.com/collections/dogs" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.05s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/cane.png?v=16957245635336087199" class="w-8 h-8 object-contain" onerror="this.innerHTML='🐕'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Dogs</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+      <a href="https://www.ferplast.com/collections/cats" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.1s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/gatto.png?v=13931056500719581637" class="w-8 h-8 object-contain" onerror="this.innerHTML='🐈'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Cats</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+      <a href="https://www.ferplast.com/collections/small-pet-supplies" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.15s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/coniglio.png?v=3923069701268297766" class="w-8 h-8 object-contain" onerror="this.innerHTML='🐇'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Small Pets</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+      <a href="https://www.ferplast.com/collections/birds" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.2s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/pappagallo.png?v=445269220218447529" class="w-8 h-8 object-contain" onerror="this.innerHTML='🦜'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Birds</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+      <a href="https://www.ferplast.com/collections/fish" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.25s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/pesce.png?v=2721544637276677797" class="w-8 h-8 object-contain" onerror="this.innerHTML='🐠'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Fish</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+      <a href="https://www.ferplast.com/collections/reptiles" class="cat-card bg-warm border border-sand rounded-xl p-4 flex flex-col items-center gap-2.5 text-center rv" style="transition-delay:.3s;">
+        <div class="cat-icon w-14 h-14 rounded-full bg-clay/10 flex items-center justify-center">
+          <img src="https://www.ferplast.com/cdn/shop/files/tartaruga.png?v=8034106343735758296" class="w-8 h-8 object-contain" onerror="this.innerHTML='🦎'"/>
+        </div>
+        <span class="font-sans text-xs font-700 text-bark uppercase tracking-wide">Reptiles</span>
+        <span class="font-body text-[10px] text-bark/45">Shop</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-clay py-3 mq">
+  <div class="mqi whitespace-nowrap">
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">🇮🇹 Italian Quality</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Since 1966</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Free Shipping over €49</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">136,000+ Five Star Reviews</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Eco-Friendly Products</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">🇮🇹 Italian Quality</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Since 1966</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Free Shipping over €49</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">136,000+ Five Star Reviews</span><span class="text-white/40 mx-3">✦</span>
+    <span class="font-sans text-sm font-semibold text-white tracking-widest mx-7">Eco-Friendly Products</span><span class="text-white/40 mx-3">✦</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="bg-warm py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="flex items-end justify-between mb-10">
+      <div class="rv">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-2">Featured</span>
+        <h2 class="font-frau text-3xl md:text-4xl text-bark font-light">New <em class="italic text-clay">Arrivals</em></h2>
+      </div>
+      <a href="https://www.ferplast.com/collections/new-products" class="btn-out hidden md:inline-flex rv">View all new →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="pc bg-cream border border-sand overflow-hidden rounded-lg rv" style="transition-delay:.05s;">
+        <div class="aspect-[4/3] overflow-hidden bg-warm-dk">
+          <img src="https://www.ferplast.com/cdn/shop/files/3000x1500px_PAMPER-BOUCLE_1400x.jpg?v=1773320220" alt="Pamper Boucle" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="font-sans text-[10px] font-700 tracking-widest uppercase text-clay/80 block mb-1">New</span>
+          <h3 class="font-frau text-xl text-bark font-light mb-1">Pamper Bouclé</h3>
+          <p class="font-body text-xs text-bark/55 mb-4 leading-relaxed">Super soft and comfortable bed. The ultimate luxury for your pet.</p>
+          <a href="https://www.ferplast.com/products/pamper-50-boucle" class="btn-clay text-xs py-2 px-4">Discover</a>
+        </div>
+      </div>
+      <div class="pc bg-cream border border-sand overflow-hidden rounded-lg rv" style="transition-delay:.12s;">
+        <div class="aspect-[4/3] overflow-hidden" style="background:#e8f0e8;">
+          <img src="https://www.ferplast.com/cdn/shop/files/3000x1500_Nature_1400x.jpg?v=1773320282" alt="Nature Collection" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="font-sans text-[10px] font-700 tracking-widest uppercase text-sage block mb-1">Grooming</span>
+          <h3 class="font-frau text-xl text-bark font-light mb-1">Nature Collection</h3>
+          <p class="font-body text-xs text-bark/55 mb-4 leading-relaxed">For coat hygiene and care. Natural materials, happy pets.</p>
+          <a href="https://www.ferplast.com/collections/dogs/nature" class="btn-out text-xs py-2 px-4" style="border-color:#4a7c59;color:#4a7c59;" onmouseover="this.style.background='#4a7c59';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#4a7c59'">Discover</a>
+        </div>
+      </div>
+      <div class="pc bg-cream border border-sand overflow-hidden rounded-lg rv" style="transition-delay:.2s;">
+        <div class="aspect-[4/3] overflow-hidden" style="background:#d0e8f0;">
+          <img src="https://www.ferplast.com/cdn/shop/files/3000x1500_ARES_1400x.jpg?v=1741348365" alt="Ares Drinking Fountain" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="font-sans text-[10px] font-700 tracking-widest uppercase text-bark/50 block mb-1">Dogs & Cats</span>
+          <h3 class="font-frau text-xl text-bark font-light mb-1">ARES Fountain</h3>
+          <p class="font-body text-xs text-bark/55 mb-4 leading-relaxed">New drinking fountain for cats and dogs. Fresh, filtered water always available.</p>
+          <a href="https://www.ferplast.com/products/ares" class="btn-clay text-xs py-2 px-4">Discover</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-8 md:hidden rv">
+      <a href="https://www.ferplast.com/collections/new-products" class="btn-out">View all new →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY BANNER -->
+<section class="relative overflow-hidden">
+  <div class="grid md:grid-cols-2 min-h-[420px]">
+    <div class="relative overflow-hidden order-2 md:order-1 min-h-[280px]">
+      <img src="https://www.ferplast.com/cdn/shop/files/BA_3000x1500px_GRAND-LODGE_34b57ab1-55e6-464c-897f-cc426fac886e.jpg?v=1673259139" alt="Eco-friendly Products" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'"/>
+      <div class="absolute inset-0" style="background:linear-gradient(to right,transparent,#1a2d1a 80%)"></div>
+    </div>
+    <div class="bg-[#1a2d1a] flex items-center order-1 md:order-2 py-16 px-8 md:px-14 rvr">
+      <div>
+        <span class="inline-flex items-center gap-2 font-sans text-xs font-700 tracking-[.28em] uppercase text-sage mb-4">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#6a9e78" stroke-width="2"><path d="M12 22c4.97 0 9-4.03 9-9s-9-13-9-13S3 8.03 3 13s4.03 9 9 9z"/><path d="M12 22V13"/><path d="m9 16 3-3 3 3"/></svg>
+          Sustainability
+        </span>
+        <h2 class="font-frau text-4xl md:text-5xl text-white font-light leading-tight mb-5">
+          Eco-friendly<br/><em class="italic text-sage-lt">Products</em>
+        </h2>
+        <p class="font-body text-sm text-white/60 leading-relaxed mb-8 max-w-sm">Discover our eco-friendly products: an important goal in our commitment to safeguarding the environment in which we live together with our animal friends.</p>
+        <a href="https://www.ferplast.com/collections/sustainability" class="btn-clay">Discover More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STATS -->
+<section class="bg-bark py-14">
+  <div class="max-w-5xl mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/8">
+      <div class="bg-bark flex flex-col items-center justify-center py-8 px-4 text-center rv">
+        <p class="font-frau text-5xl text-clay font-light leading-none mb-2">1966</p>
+        <p class="font-sans text-xs tracking-widest uppercase text-cream/40">Founded</p>
+      </div>
+      <div class="bg-bark flex flex-col items-center justify-center py-8 px-4 text-center rv" style="transition-delay:.08s;">
+        <p class="font-frau text-5xl text-clay font-light leading-none mb-2">60+</p>
+        <p class="font-sans text-xs tracking-widest uppercase text-cream/40">Countries</p>
+      </div>
+      <div class="bg-bark flex flex-col items-center justify-center py-8 px-4 text-center rv" style="transition-delay:.16s;">
+        <p class="font-frau text-5xl text-clay font-light leading-none mb-2">136k</p>
+        <p class="font-sans text-xs tracking-widest uppercase text-cream/40">5★ Reviews</p>
+      </div>
+      <div class="bg-bark flex flex-col items-center justify-center py-8 px-4 text-center rv" style="transition-delay:.24s;">
+        <p class="font-frau text-5xl text-clay font-light leading-none mb-2">50+</p>
+        <p class="font-sans text-xs tracking-widest uppercase text-cream/40">Years of Love</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="bg-cream py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <div class="grid grid-cols-2 gap-3 rvl">
+        <div class="aspect-square overflow-hidden rounded-lg">
+          <img src="https://www.ferplast.com/cdn/shop/files/2000x1333px_Home-Page_Sezione-02_cuscino.jpg?v=1614311523" alt="Ferplast Products" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.parentElement.style.background='#e8d9c8'"/>
+        </div>
+        <div class="aspect-square overflow-hidden rounded-lg mt-6">
+          <img src="https://www.ferplast.com/cdn/shop/files/gabbia.png?v=1614303008" alt="Bird Cage" class="w-full h-full object-contain p-4" onerror="this.parentElement.style.background='#e8d9c8'"/>
+        </div>
+        <div class="col-span-2 aspect-[16/7] overflow-hidden rounded-lg -mt-3">
+          <img src="https://www.ferplast.com/cdn/shop/files/Guinzagli.jpg?v=1618991026" alt="Dog Leads" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" onerror="this.parentElement.style.background='#e8d9c8'"/>
+        </div>
+      </div>
+      <div class="rvr">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-4">A Name, A Story</span>
+        <h2 class="font-frau text-4xl md:text-5xl text-bark font-light leading-tight mb-6">
+          For 50 years we have<br/><em class="italic text-clay">taken care</em> of your pet
+        </h2>
+        <p class="font-body text-sm text-bark/60 leading-relaxed mb-4">This is a story built on commitment, ideas, innovative design and evolution. It began with a bird cage and has reached the new pet generation.</p>
+        <p class="font-body text-sm text-bark/60 leading-relaxed mb-8">The story of a company in perfect harmony with the needs of their customers, namely pets.</p>
+        <div class="flex flex-wrap gap-3 mb-8">
+          <div class="bg-warm border border-sand px-4 py-2.5 rounded flex items-center gap-2">
+            <span class="text-sage text-lg">🌿</span>
+            <span class="font-sans text-xs font-semibold text-bark">Sustainability</span>
+          </div>
+          <div class="bg-warm border border-sand px-4 py-2.5 rounded flex items-center gap-2">
+            <span class="text-lg">🔬</span>
+            <span class="font-sans text-xs font-semibold text-bark">R&D Innovation</span>
+          </div>
+          <div class="bg-warm border border-sand px-4 py-2.5 rounded flex items-center gap-2">
+            <span class="text-lg">❤️</span>
+            <span class="font-sans text-xs font-semibold text-bark">Mission: Happy Pets</span>
+          </div>
+        </div>
+        <a href="https://www.ferplast.com/pages/our-story" class="btn-clay">Read the History →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="bg-warm-dk py-16">
+  <div class="max-w-2xl mx-auto px-6 md:px-10 text-center rv">
+    <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-3">Join Our Family</span>
+    <h2 class="font-frau text-3xl md:text-4xl text-bark font-light mb-3">
+      For you, a welcome discount<br/>of <em class="italic text-clay">10% off</em> all products!
+    </h2>
+    <p class="font-body text-sm text-bark/55 mb-7">Subscribe to our newsletter and receive exclusive offers and news about your favourite pets.</p>
+    <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input type="email" placeholder="Your email address" class="nl-input flex-1 bg-cream border border-sand px-4 py-3 font-body text-sm text-bark outline-none transition-colors rounded"/>
+      <button class="btn-clay whitespace-nowrap">Get 10% Off</button>
+    </div>
+    <p class="font-body text-xs text-bark/35 mt-4">By subscribing you agree to our <a href="https://www.ferplast.com/pages/privacy-area" class="underline hover:text-clay transition-colors">privacy policy</a>.</p>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="bg-cream py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="flex items-end justify-between mb-10">
+      <div class="rv">
+        <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-2">Blog</span>
+        <h2 class="font-frau text-3xl md:text-4xl text-bark font-light">Expert <em class="italic text-clay">Advice</em></h2>
+      </div>
+      <a href="https://blog.ferplast.com/en/" class="btn-out hidden md:inline-flex rv text-xs py-2 px-4">All Articles →</a>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6 items-center rv" style="transition-delay:.1s;">
+      <div class="overflow-hidden rounded-xl">
+        <img src="https://www.ferplast.com/cdn/shop/files/Guinzagli.jpg?v=1618991026" alt="Dog leads guide" class="w-full aspect-[16/9] object-cover hover:scale-105 transition-transform duration-500"/>
+      </div>
+      <div class="rvr">
+        <span class="inline-block font-sans text-xs font-700 tracking-widest uppercase bg-clay/10 text-clay px-3 py-1 mb-4">Products</span>
+        <h3 class="font-frau text-2xl md:text-3xl text-bark font-light leading-snug mb-4">How to choose the right dog leads: length and material</h3>
+        <p class="font-body text-sm text-bark/55 leading-relaxed mb-6">There are many models of dog leads, but how do you choose the right one? In order to decide, you need to know all the types on the market and their main features such as length and material they are made of.</p>
+        <a href="https://blog.ferplast.com/en/how-to-choose-the-right-dog-leads-length-and-material/" class="btn-dark text-xs py-2 px-5">Read the Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPARE PARTS -->
+<section class="bg-warm py-14">
+  <div class="max-w-3xl mx-auto px-6 md:px-10 text-center rv">
+    <div class="flex justify-center gap-3 mb-5">
+      <img src="https://www.ferplast.com/cdn/shop/files/cuccia_1.png?v=1614298384" class="w-8 h-8 object-contain float" style="animation-delay:0s;" onerror="this.style.display='none'"/>
+      <img src="https://www.ferplast.com/cdn/shop/files/cuccia_2.png?v=1614298384" class="w-8 h-8 object-contain float" style="animation-delay:.3s;" onerror="this.style.display='none'"/>
+      <img src="https://www.ferplast.com/cdn/shop/files/cuccia_4.png?v=1614298384" class="w-8 h-8 object-contain float" style="animation-delay:.6s;" onerror="this.style.display='none'"/>
+      <img src="https://www.ferplast.com/cdn/shop/files/cuccia_3.png?v=1614298384" class="w-8 h-8 object-contain float" style="animation-delay:.9s;" onerror="this.style.display='none'"/>
+    </div>
+    <span class="font-sans text-xs font-700 tracking-[.28em] uppercase text-clay/80 block mb-3">Spare Parts & Accessories</span>
+    <h2 class="font-frau text-3xl md:text-4xl text-bark font-light mb-4">
+      We have a large assortment of<br/><em class="italic text-clay">accessories and spare parts</em>
+    </h2>
+    <p class="font-body text-sm text-bark/55 mb-7 max-w-xl mx-auto leading-relaxed">Look for the Ferplast item you have. In the product page you will find the associated spare parts. Please enter your product name or code.</p>
+    <a href="https://www.ferplast.com/collections/spare-parts" class="btn-clay">Find Spare Parts →</a>
+  </div>
+</section>
+
+<!-- SERVICE STRIP -->
+<section class="bg-bark py-10">
+  <div class="max-w-5xl mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="flex flex-col items-center text-center rv">
+        <div class="w-10 h-10 mb-3 flex items-center justify-center">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <p class="font-sans text-xs font-700 text-cream uppercase tracking-wide">Fast Shipping</p>
+        <p class="font-body text-xs text-cream/40 mt-1">on all products in stock</p>
+      </div>
+      <div class="flex flex-col items-center text-center rv" style="transition-delay:.08s;">
+        <div class="w-10 h-10 mb-3 flex items-center justify-center">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p class="font-sans text-xs font-700 text-cream uppercase tracking-wide">Free Shipping</p>
+        <p class="font-body text-xs text-cream/40 mt-1">on orders over €49</p>
+      </div>
+      <div class="flex flex-col items-center text-center rv" style="transition-delay:.16s;">
+        <div class="w-10 h-10 mb-3 flex items-center justify-center">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <p class="font-sans text-xs font-700 text-cream uppercase tracking-wide">Track Shipment</p>
+        <p class="font-body text-xs text-cream/40 mt-1">of your order</p>
+      </div>
+      <div class="flex flex-col items-center text-center rv" style="transition-delay:.24s;">
+        <div class="w-10 h-10 mb-3 flex items-center justify-center">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <p class="font-sans text-xs font-700 text-cream uppercase tracking-wide">Accessories</p>
+        <p class="font-body text-xs text-cream/40 mt-1">large assortment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-cream border-t border-sand pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div>
+        <img src="https://www.ferplast.com/cdn/shop/files/logo_ferplast_2021_black_300x.png?v=1614308108" alt="Ferplast" class="h-8 w-auto mb-4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <span style="display:none;" class="font-frau text-xl text-bark font-semibold block mb-4">ferplast</span>
+        <p class="font-body text-xs text-bark/50 leading-relaxed mb-4">Italian company founded in 1966. For over 50 years, we have taken care of your pets with innovative design and quality products.</p>
+        <div class="flex gap-2.5">
+          <a href="https://www.instagram.com/ferplast_official/" target="_blank" rel="noopener" class="w-8 h-8 border border-sand rounded flex items-center justify-center text-bark/50 hover:text-clay hover:border-clay transition-all">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ferplastitaly" target="_blank" rel="noopener" class="w-8 h-8 border border-sand rounded flex items-center justify-center text-bark/50 hover:text-clay hover:border-clay transition-all">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/user/ferplastitaly/" target="_blank" rel="noopener" class="w-8 h-8 border border-sand rounded flex items-center justify-center text-bark/50 hover:text-clay hover:border-clay transition-all">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.44 5.24c.929.244 1.66.963 1.909 1.876C22.8 8.773 22.8 12 22.8 12s0 3.227-.451 4.88a2.68 2.68 0 0 1-1.91 1.876C18.755 19.25 12 19.25 12 19.25s-6.754 0-8.44-.494a2.68 2.68 0 0 1-1.91-1.876C1.2 15.227 1.2 12 1.2 12s0-3.227.45-4.88a2.68 2.68 0 0 1 1.91-1.876C5.246 4.75 12 4.75 12 4.75s6.755 0 8.44.49zm-5.004 6.76L9.792 15.13V8.87l5.644 3.13z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs font-800 tracking-widest uppercase text-bark mb-4">Ferplast</h4>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.ferplast.com/pages/our-story" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Our Story</a></li>
+          <li><a href="https://blog.ferplast.com/en/" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Blog</a></li>
+          <li><a href="https://www.ferplast.com/pages/our-locations" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Our Locations</a></li>
+          <li><a href="https://www.ferplast.com/pages/sustainability" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs font-800 tracking-widest uppercase text-bark mb-4">Resellers</h4>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.ferplast.com/pages/store-locator" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Store Locator</a></li>
+          <li><a href="https://webshop.ferplast.com/login.php" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Private Area</a></li>
+          <li><a href="https://www.ferplast.com/pages/catalogs-download" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Download Catalogs</a></li>
+          <li><a href="https://www.ferplast.com/pages/distributors" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Distributors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-sans text-xs font-800 tracking-widest uppercase text-bark mb-4">Customer Service</h4>
+        <ul class="space-y-2.5">
+          <li><a href="https://www.ferplast.com/pages/contact-us" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Contact Us</a></li>
+          <li><a href="https://www.ferplast.com/account/login" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">My Account</a></li>
+          <li><a href="https://www.ferplast.com/pages/shipping" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Shipping</a></li>
+          <li><a href="https://www.ferplast.com/apps/17track/" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Where is my order?</a></li>
+          <li><a href="https://www.ferplast.com/pages/payments" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Payments</a></li>
+          <li><a href="https://www.ferplast.com/pages/returns" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">Returns</a></li>
+          <li><a href="https://www.ferplast.com/pages/faq-support" class="font-body text-xs text-bark/55 hover:text-clay transition-colors hl">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-sand pt-8 mb-6">
+      <p class="font-sans text-xs text-bark/40 text-center mb-3 uppercase tracking-widest">Safe Payments Guaranteed</p>
+      <div class="flex flex-wrap justify-center gap-2 text-xs">
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">VISA</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Mastercard</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">PayPal</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Apple Pay</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Google Pay</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Amex</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Shop Pay</span>
+        <span class="bg-warm border border-sand px-3 py-1.5 rounded font-sans text-bark/55 text-[10px] font-semibold">Maestro</span>
+      </div>
+    </div>
+
+    <div class="border-t border-sand pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+      <p class="font-body text-xs text-bark/35">© Ferplast S.p.A. — Via I° Maggio, 5 — 36070 Castelgomberto (VI) Italy</p>
+      <div class="flex items-center gap-4">
+        <a href="https://www.ferplast.com/pages/legal-area"    class="font-body text-xs text-bark/40 hover:text-clay transition-colors hl">Legal</a>
+        <a href="https://www.ferplast.com/pages/privacy-area"  class="font-body text-xs text-bark/40 hover:text-clay transition-colors hl">Privacy</a>
+        <a href="https://www.ferplast.com/pages/accessibility" class="font-body text-xs text-bark/40 hover:text-clay transition-colors hl">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Hero Slider ── */
+  let curSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots   = document.querySelectorAll('.sdot');
+  let timer = setInterval(() => nextSlide(), 5000);
+
+  function goSlide(n) {
+    slides[curSlide].classList.remove('active');
+    dots[curSlide].classList.replace('bg-bark','bg-bark/30');
+    curSlide = n;
+    slides[curSlide].classList.add('active');
+    dots[curSlide].classList.replace('bg-bark/30','bg-bark');
+    clearInterval(timer);
+    timer = setInterval(() => nextSlide(), 5000);
+  }
+  function nextSlide() { goSlide((curSlide + 1) % slides.length); }
+  function prevSlide() { goSlide((curSlide - 1 + slides.length) % slides.length); }
+
+  /* ── Mobile menu ── */
+  const mob = document.getElementById('mob');
+  document.getElementById('burger').addEventListener('click', () => mob.classList.add('open'));
+  document.getElementById('mc').addEventListener('click',    () => mob.classList.remove('open'));
+  function cm() { mob.classList.remove('open'); }
+
+  /* ── Scroll reveal ── */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rv, .rvl, .rvr').forEach(el => obs.observe(el));
+
+  /* ── Smooth anchor scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  /* ── Newsletter ── */
+  document.querySelector('.nl-input')?.closest('div')?.querySelector('button')?.addEventListener('click', function() {
+    const inp = this.previousElementSibling;
+    if (inp?.value?.includes('@')) {
+      inp.value = ''; inp.placeholder = '✓ Thanks! Check your email.';
+      inp.style.borderColor = '#4a7c59';
+    }
+  });
+
+  /* ══════════════════════════════════════
+     ✅ SEARCH BAR — Full Working Functions
+  ══════════════════════════════════════ */
+  function openSearch() {
+    const overlay = document.getElementById('search-overlay');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // Focus input after animation
+    setTimeout(() => {
+      const inp = document.getElementById('search-input');
+      if (inp) inp.focus();
+    }, 350);
+  }
+
+  function closeSearch() {
+    const overlay = document.getElementById('search-overlay');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function clearSearch() {
+    const inp = document.getElementById('search-input');
+    const clr = document.getElementById('search-clear');
+    const results = document.getElementById('search-results');
+    const quick   = document.getElementById('search-quick');
+    inp.value = '';
+    inp.focus();
+    clr.style.display = 'none';
+    results.innerHTML = '';
+    quick.style.display = 'flex';
+  }
+
+  function doSearch() {
+    const val = document.getElementById('search-input').value.trim();
+    if (val) {
+      window.location.href = 'https://www.ferplast.com/search?q=' + encodeURIComponent(val);
+    }
+  }
+
+  function handleSearch(val) {
+    const clr     = document.getElementById('search-clear');
+    const results = document.getElementById('search-results');
+    const quick   = document.getElementById('search-quick');
+
+    if (val.length > 0) {
+      clr.style.display = 'block';
+      quick.style.display = 'none';
+
+      // Show search hint
+      results.innerHTML = `
+        <a href="https://www.ferplast.com/search?q=${encodeURIComponent(val)}"
+           class="search-result-item" style="margin-top:8px;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="#e8501a" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <span style="font-family:'Nunito',sans-serif;font-size:13px;color:#3d2e1e;">
+            Search for <strong style="color:#e8501a;">"${val}"</strong> on Ferplast
+          </span>
+          <span style="margin-left:auto;font-family:'Nunito',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(61,46,30,.35);">Press Enter ↵</span>
+        </a>`;
+    } else {
+      clr.style.display = 'none';
+      results.innerHTML = '';
+      quick.style.display = 'flex';
+    }
+  }
+
+  // Close search on Escape key (global)
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSearch();
+  });
+</script>
+</body>
+</html>
